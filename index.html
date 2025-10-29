@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PWA Storage Test Application">
+    <meta name="theme-color" content="#2196F3">
+
+    <!-- iOS対応 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PWA Storage Test">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+
+    <title>PWA Storage Test</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="./icon-192.png">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PWA Storage Test</h1>
+            <p class="subtitle">LocalStorage & IndexedDB 7日間保存テスト</p>
+            <button id="install-button" class="btn btn-primary" style="display: none; margin-top: 15px;">
+                アプリをインストール
+            </button>
+            <div id="ios-install-prompt" class="ios-install-prompt" style="display: none;">
+                <div class="ios-prompt-content">
+                    <button class="ios-prompt-close" id="ios-prompt-close">×</button>
+                    <h3>ホーム画面に追加</h3>
+                    <p>このアプリをホーム画面に追加して、<br>アプリのように使用できます。</p>
+                    <ol class="install-steps">
+                        <li>画面下部の<strong>共有ボタン</strong> <span class="share-icon">⎋</span> をタップ</li>
+                        <li><strong>「ホーム画面に追加」</strong>を選択</li>
+                        <li><strong>「追加」</strong>をタップ</li>
+                    </ol>
+                </div>
+            </div>
+        </header>
+
+        <section class="storage-section">
+            <h2>StorageManager</h2>
+            <div class="card">
+                <div class="info-row">
+                    <span class="label">永続化ストレージ:</span>
+                    <span id="persistent-status" class="status">確認中...</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">使用容量:</span>
+                    <span id="storage-usage" class="status">確認中...</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">利用可能容量:</span>
+                    <span id="storage-quota" class="status">確認中...</span>
+                </div>
+                <button id="request-persistent" class="btn btn-primary">永続化ストレージをリクエスト</button>
+            </div>
+        </section>
+
+        <section class="storage-section">
+            <h2>LocalStorage</h2>
+            <div class="card">
+                <div class="form-group">
+                    <label for="ls-key">キー:</label>
+                    <input type="text" id="ls-key" placeholder="test-key">
+                </div>
+                <div class="form-group">
+                    <label for="ls-value">値:</label>
+                    <input type="text" id="ls-value" placeholder="test-value">
+                </div>
+                <div class="button-group">
+                    <button id="ls-save" class="btn btn-success">保存</button>
+                    <button id="ls-load" class="btn btn-info">読み込み</button>
+                    <button id="ls-clear" class="btn btn-warning">クリア</button>
+                </div>
+                <div class="result-area">
+                    <h3>保存されているデータ:</h3>
+                    <pre id="ls-data" class="data-display"></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="storage-section">
+            <h2>IndexedDB</h2>
+            <div class="card">
+                <div class="form-group">
+                    <label for="idb-key">キー:</label>
+                    <input type="text" id="idb-key" placeholder="test-key">
+                </div>
+                <div class="form-group">
+                    <label for="idb-value">値:</label>
+                    <textarea id="idb-value" placeholder="test-value" rows="3"></textarea>
+                </div>
+                <div class="button-group">
+                    <button id="idb-save" class="btn btn-success">保存</button>
+                    <button id="idb-load" class="btn btn-info">読み込み</button>
+                    <button id="idb-clear" class="btn btn-warning">全削除</button>
+                </div>
+                <div class="result-area">
+                    <h3>保存されているデータ:</h3>
+                    <pre id="idb-data" class="data-display"></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="storage-section">
+            <h2>データ保存履歴</h2>
+            <div class="card">
+                <p class="info-text">
+                    このセクションでは、初回保存日時からの経過日数を確認できます。
+                    7日以上データが保持されているか確認してください。
+                </p>
+                <div class="history-info">
+                    <div class="info-row">
+                        <span class="label">初回保存日時:</span>
+                        <span id="first-save-date" class="status">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">最終更新日時:</span>
+                        <span id="last-update-date" class="status">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">経過日数:</span>
+                        <span id="days-elapsed" class="status">-</span>
+                    </div>
+                </div>
+                <button id="initialize-tracking" class="btn btn-primary">トラッキング開始</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>Service Worker Status: <span id="sw-status">確認中...</span></p>
+            <p class="note">※このアプリはPWAとして動作し、オフラインでも利用可能です</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

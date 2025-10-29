@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(aws s3 ls:*)",
+      "Bash(aws cloudfront list-distributions:*)",
+      "Read(//private/tmp/**)",
+      "Bash(aws cloudfront update-distribution:*)",
+      "Bash(aws cloudfront create-invalidation:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

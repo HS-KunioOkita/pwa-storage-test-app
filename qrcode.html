@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA Storage Test - QRコード</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2196F3;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .qrcode-container {
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .qrcode-container img {
+            max-width: 100%;
+            height: auto;
+            border: 4px solid white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .url-box {
+            background: #E3F2FD;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .url-box p {
+            color: #555;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .url {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            word-break: break-all;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #2196F3;
+            border: 2px solid #2196F3;
+        }
+
+        .instructions {
+            text-align: left;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .instructions h2 {
+            color: #2196F3;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        .note {
+            background: #FFF3E0;
+            padding: 15px;
+            border-radius: 8px;
+            color: #E65100;
+            font-size: 0.9rem;
+            border-left: 4px solid #FF9800;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #1976D2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+
+            .btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>PWA Storage Test</h1>
+        <p class="subtitle">QRコードでスマートフォンからアクセス</p>
+
+        <div class="qrcode-container">
+            <img src="qrcode.png" alt="QR Code" width="300" height="300">
+        </div>
+
+        <div class="url-box">
+            <p>アクセスURL:</p>
+            <div class="url">
+                http://pwa-storage-test-demo.s3-website-ap-northeast-1.amazonaws.com
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2>使い方</h2>
+            <ol>
+                <li>スマートフォンのカメラアプリでQRコードを読み取る</li>
+                <li>表示されたURLをタップしてアクセス</li>
+                <li>「トラッキング開始」ボタンをクリック</li>
+                <li>「永続化ストレージをリクエスト」をクリック</li>
+                <li>LocalStorageとIndexedDBにデータを保存</li>
+                <li>7日間、毎日アクセスしてデータの保持を確認</li>
+            </ol>
+        </div>
+
+        <div class="note">
+            <strong>注意:</strong> 本番環境ではHTTPSが必要です。CloudFrontを使用してHTTPS化することを推奨します。
+        </div>
+
+        <a href="index.html" class="btn">PWA Storage Testを開く</a>
+        <button onclick="window.print()" class="btn" style="background: #4CAF50; margin-left: 10px;">印刷</button>
+    </div>
+</body>
+</html>
